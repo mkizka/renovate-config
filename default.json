@@ -7,7 +7,7 @@
   "platformAutomerge": true,
   "rangeStrategy": "bump",
   "timezone": "Asia/Tokyo",
-  "schedule": ["* 0-4 * * 6"],
+  "schedule": ["* * * * 0"],
   "minimumReleaseAge": "1 day",
   "prHourlyLimit": 10,
   "prConcurrentLimit": 10,

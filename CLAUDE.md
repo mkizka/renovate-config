@@ -30,7 +30,7 @@ pnpm prepare
    - `config:best-practices`を拡張
    - 自動マージを有効化
    - minor/patchアップデートをグループ化
-   - 毎週土曜日の朝4時（JST）に実行
+   - 毎週日曜日一日中（JST）に実行
 
 2. **js-app.json/js-lib.json**:
    - default.jsonとそれぞれの設定を継承
