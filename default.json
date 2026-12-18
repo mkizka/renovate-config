@@ -2,7 +2,9 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:best-practices"],
   "ignorePresets": ["group:monorepos", "group:recommended"],
-  "lockFileMaintenance": { "enabled": false },
+  "lockFileMaintenance": {
+    "enabled": false
+  },
   "automerge": true,
   "platformAutomerge": true,
   "rangeStrategy": "bump",
@@ -21,6 +23,36 @@
       "groupSlug": "all-minor-patch-digest",
       "matchPackageNames": ["*"],
       "matchUpdateTypes": ["minor", "patch", "digest"]
+    },
+    {
+      "description": "miseやDockerfileのNode.jsのメジャー更新を1つのPRにまとめる",
+      "groupName": "Node.js major",
+      "groupSlug": "node-major",
+      "matchDepNames": ["node"],
+      "matchUpdateTypes": ["major"]
+    },
+    {
+      "description": "distrolessはイメージ名が変わり、その名前のイメージがあるかRenovateには分からないので自動マージしない",
+      "matchManagers": ["custom.regex"],
+      "matchDepNames": ["node"],
+      "matchDatasources": ["node-version"],
+      "rangeStrategy": "replace",
+      "automerge": false
+    }
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "gcr.io/distroless/nodejs24-debian12 のような名前のNodeのメジャーを、NodeのLTSに合わせて上げる",
+      "managerFilePatterns": [
+        "/(^|/)([^/]*\\.)?(Dockerfile|Containerfile)(\\.[^/]*)?$/"
+      ],
+      "matchStrings": [
+        "gcr\\.io/distroless/nodejs(?<currentValue>\\d+)-debian\\d+"
+      ],
+      "depNameTemplate": "node",
+      "datasourceTemplate": "node-version",
+      "versioningTemplate": "node"
     }
   ]
 }
