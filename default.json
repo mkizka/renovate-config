@@ -11,6 +11,17 @@
   "minimumReleaseAge": "1 day",
   "prHourlyLimit": 10,
   "prConcurrentLimit": 10,
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/(^|/)([Dd]ocker|[Cc]ontainer)file[^/]*$/"],
+      "matchStrings": ["gcr\\.io/distroless/nodejs(?<currentValue>\\d+)-"],
+      "depNameTemplate": "gcr.io/distroless/nodejs",
+      "packageNameTemplate": "node",
+      "datasourceTemplate": "node-version",
+      "versioningTemplate": "node"
+    }
+  ],
   "packageRules": [
     {
       "matchDatasources": ["docker"],
